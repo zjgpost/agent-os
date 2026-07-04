@@ -1,0 +1,14 @@
+plugin:
+  name: docs
+  version: 1.0.0
+  description: 文档生成插件，支持生成 docstring、README 与代码摘要。
+
+skills:
+  - name: doc_generate
+    description: 文档生成
+    tools:
+      - doc_generate
+    prompt: prompts/doc_generate.txt
+
+config:
+  default_model: claude-3-5-sonnet

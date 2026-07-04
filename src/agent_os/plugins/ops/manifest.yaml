@@ -1,0 +1,14 @@
+plugin:
+  name: ops
+  version: 1.0.0
+  description: 系统运维插件，支持查看 CPU、内存、磁盘等系统资源状态。
+
+skills:
+  - name: system_status
+    description: 系统状态检查
+    tools:
+      - system_status
+    prompt: prompts/system_status.txt
+
+config:
+  default_model: claude-3-5-sonnet

@@ -58,6 +58,15 @@ _TEST_CASES = [
     ("ok", IntentType.GENERAL),
     ("查看今天的系统日志", IntentType.LOG_QUERY),
     ("find where the timeout is handled", IntentType.CODE_SEARCH),
+    ("查看服务器 CPU 和内存", IntentType.SYSTEM_STATUS),
+    ("检查磁盘使用情况", IntentType.SYSTEM_STATUS),
+    ("系统资源状态", IntentType.SYSTEM_STATUS),
+    ("扫描仓库敏感信息", IntentType.SECURITY_SCAN),
+    ("检查依赖漏洞", IntentType.SECURITY_SCAN),
+    ("安全扫描", IntentType.SECURITY_SCAN),
+    ("给这段代码生成 docstring", IntentType.DOC_GENERATE),
+    ("生成 README 说明", IntentType.DOC_GENERATE),
+    ("写个文档摘要", IntentType.DOC_GENERATE),
 ]
 
 
@@ -107,5 +116,8 @@ def test_domain_routing():
 
 def test_list_supported_domains():
     domains = list_supported_domains()
-    assert len(domains) == 5
+    assert len(domains) == 8
     assert any(d["intent"] == "log_query" for d in domains)
+    assert any(d["intent"] == "system_status" for d in domains)
+    assert any(d["intent"] == "security_scan" for d in domains)
+    assert any(d["intent"] == "doc_generate" for d in domains)

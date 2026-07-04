@@ -5,7 +5,10 @@ from pathlib import Path
 import pytest
 
 from agent_os.plugins.coding.plugin import CodingPlugin
+from agent_os.plugins.docs.plugin import DocsPlugin
 from agent_os.plugins.loader import PluginLoader
+from agent_os.plugins.ops.plugin import OpsPlugin
+from agent_os.plugins.security.plugin import SecurityPlugin
 from agent_os.tools.base import ToolCall
 from agent_os.tools.registry import ToolRegistry
 
@@ -67,6 +70,33 @@ def test_coding_plugin_loads():
     assert plugin.name == "coding"
     skills = {s.name for s in plugin.get_skills()}
     assert skills == {"diagnose", "code_fix"}
+
+
+def test_ops_plugin_loads():
+    ops_dir = Path(__file__).parents[1] / "src" / "agent_os" / "plugins" / "ops"
+    loader = PluginLoader(ops_dir.parent)
+    plugin = loader.load_plugin(ops_dir, OpsPlugin)
+    assert plugin.name == "ops"
+    skills = {s.name for s in plugin.get_skills()}
+    assert skills == {"system_status"}
+
+
+def test_security_plugin_loads():
+    security_dir = Path(__file__).parents[1] / "src" / "agent_os" / "plugins" / "security"
+    loader = PluginLoader(security_dir.parent)
+    plugin = loader.load_plugin(security_dir, SecurityPlugin)
+    assert plugin.name == "security"
+    skills = {s.name for s in plugin.get_skills()}
+    assert skills == {"security_scan"}
+
+
+def test_docs_plugin_loads():
+    docs_dir = Path(__file__).parents[1] / "src" / "agent_os" / "plugins" / "docs"
+    loader = PluginLoader(docs_dir.parent)
+    plugin = loader.load_plugin(docs_dir, DocsPlugin)
+    assert plugin.name == "docs"
+    skills = {s.name for s in plugin.get_skills()}
+    assert skills == {"doc_generate"}
 
 
 def test_plugin_register_tools(tmp_plugin):

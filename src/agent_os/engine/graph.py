@@ -113,6 +113,14 @@ class AgentGraphBuilder:
             tool_calls.append(ToolCall(name="code_search", arguments={"query": content[:20]}))
         elif intent.intent in {IntentType.DIAGNOSE, IntentType.CODE_FIX}:
             tool_calls.append(ToolCall(name="code_search", arguments={"query": "error"}))
+        elif intent.intent == IntentType.SYSTEM_STATUS:
+            tool_calls.append(ToolCall(name="system_status", arguments={"disk_path": "."}))
+        elif intent.intent == IntentType.SECURITY_SCAN:
+            tool_calls.append(ToolCall(name="security_scan", arguments={"repo_path": ".", "scan_type": "all"}))
+        elif intent.intent == IntentType.DOC_GENERATE:
+            tool_calls.append(
+                ToolCall(name="doc_generate", arguments={"context": content[:500], "doc_type": "summary"})
+            )
 
         return {"tool_calls": tool_calls, "current_node": "tools"}
 
@@ -132,6 +140,9 @@ class AgentGraphBuilder:
             IntentType.CODE_SEARCH: "我将为您搜索相关代码。",
             IntentType.DIAGNOSE: "我将为您诊断该问题。",
             IntentType.CODE_FIX: "我将为您定位并修复代码。",
+            IntentType.SYSTEM_STATUS: "我将为您检查系统资源状态。",
+            IntentType.SECURITY_SCAN: "我将为您执行安全扫描。",
+            IntentType.DOC_GENERATE: "我将为您生成文档。",
             IntentType.GENERAL: "请问有什么可以帮您？",
         }
         answer = answer_map.get(intent.intent, "收到，请稍候。")

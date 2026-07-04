@@ -25,7 +25,7 @@ class DomainConfig:
     prompt: str
 
 
-# 首期仅支持 coding 领域
+# 支持 coding、ops、security、docs 领域
 _DOMAIN_ROUTING_TABLE: dict[IntentType, DomainConfig] = {
     IntentType.LOG_QUERY: DomainConfig(
         domain="coding",
@@ -54,6 +54,27 @@ _DOMAIN_ROUTING_TABLE: dict[IntentType, DomainConfig] = {
         entry_node="locate_code",
         default_tools=["code_search", "code_generate"],
         prompt="你是一名研发运维助手，擅长代码修复与重构。",
+    ),
+    IntentType.SYSTEM_STATUS: DomainConfig(
+        domain="ops",
+        skill="system_status",
+        entry_node="collect_info",
+        default_tools=["system_status"],
+        prompt="你是一名系统运维助手，擅长监控系统资源状态。",
+    ),
+    IntentType.SECURITY_SCAN: DomainConfig(
+        domain="security",
+        skill="security_scan",
+        entry_node="collect_info",
+        default_tools=["security_scan"],
+        prompt="你是一名安全工程师，擅长依赖漏洞与敏感信息扫描。",
+    ),
+    IntentType.DOC_GENERATE: DomainConfig(
+        domain="docs",
+        skill="doc_generate",
+        entry_node="collect_info",
+        default_tools=["doc_generate"],
+        prompt="你是一名技术写作者，擅长生成清晰简洁的开发者文档。",
     ),
     IntentType.GENERAL: DomainConfig(
         domain="coding",

@@ -1,0 +1,14 @@
+plugin:
+  name: security
+  version: 1.0.0
+  description: 安全审计插件，支持依赖漏洞与敏感信息泄露扫描。
+
+skills:
+  - name: security_scan
+    description: 安全扫描
+    tools:
+      - security_scan
+    prompt: prompts/security_scan.txt
+
+config:
+  default_model: claude-3-5-sonnet

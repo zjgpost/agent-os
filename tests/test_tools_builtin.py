@@ -6,7 +6,10 @@ import pytest
 
 from agent_os.tools.builtins.code_generate import CodeGenerateTool
 from agent_os.tools.builtins.code_search import CodeSearchTool
+from agent_os.tools.builtins.doc_generate import DocGenerateTool
 from agent_os.tools.builtins.log_query import LogQueryTool
+from agent_os.tools.builtins.security_scan import SecurityScanTool
+from agent_os.tools.builtins.system_status import SystemStatusTool
 
 
 @pytest.fixture
@@ -115,3 +118,41 @@ async def test_code_generate_desensitizes_pii():
     # Demo LLM echoes input; PII should be preserved by LLM client demo mode,
     # but the tool itself should succeed. This test mainly checks no crash.
     assert result.output is not None
+
+
+@pytest.mark.asyncio
+async def test_system_status_returns_disk_info():
+    tool = SystemStatusTool()
+    result = await tool.execute(disk_path=".")
+    assert result.success is True
+    assert "磁盘" in result.output
+
+
+@pytest.mark.asyncio
+async def test_security_scan_finds_no_issues_in_test_repo(sample_repo):
+    tool = SecurityScanTool()
+    result = await tool.execute(repo_path=str(sample_repo), scan_type="all")
+    assert result.success is True
+    assert "未检测到" in result.output or "敏感信息" in result.output
+
+
+@pytest.mark.asyncio
+async def test_security_scan_detects_secret(tmp_path):
+    secret_file = tmp_path / "config.py"
+    secret_file.write_text("api_key = 'sk-live-1234567890abcdef'\n", encoding="utf-8")
+    tool = SecurityScanTool()
+    result = await tool.execute(repo_path=str(tmp_path), scan_type="secret")
+    assert result.success is True
+    assert "硬编码凭据" in result.output
+
+
+@pytest.mark.asyncio
+async def test_doc_generate_returns_content():
+    tool = DocGenerateTool()
+    result = await tool.execute(
+        context="def add(a, b):\n    return a + b",
+        doc_type="docstring",
+        language="python",
+    )
+    assert result.success is True
+    assert result.output

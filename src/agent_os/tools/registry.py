@@ -47,10 +47,16 @@ def create_default_registry() -> ToolRegistry:
     """创建默认注册中心并加载内置工具。"""
     from agent_os.tools.builtins.code_generate import CodeGenerateTool
     from agent_os.tools.builtins.code_search import CodeSearchTool
+    from agent_os.tools.builtins.doc_generate import DocGenerateTool
     from agent_os.tools.builtins.log_query import LogQueryTool
+    from agent_os.tools.builtins.security_scan import SecurityScanTool
+    from agent_os.tools.builtins.system_status import SystemStatusTool
 
     registry = ToolRegistry()
     registry.register(LogQueryTool())
     registry.register(CodeSearchTool())
     registry.register(CodeGenerateTool())
+    registry.register(SystemStatusTool())
+    registry.register(SecurityScanTool())
+    registry.register(DocGenerateTool())
     return registry

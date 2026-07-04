@@ -30,6 +30,9 @@ class IntentType(str, Enum):
     CODE_SEARCH = "code_search"       # 搜索代码
     DIAGNOSE = "diagnose"            # 故障诊断
     CODE_FIX = "code_fix"            # 代码修复
+    SYSTEM_STATUS = "system_status"  # 系统状态
+    SECURITY_SCAN = "security_scan"  # 安全扫描
+    DOC_GENERATE = "doc_generate"    # 文档生成
     GENERAL = "general"              # 通用对话
 
 
@@ -48,6 +51,9 @@ Classify the user's message into exactly one of these intents:
 - code_search: searching code (e.g., find function, locate code, search repo)
 - diagnose: diagnosing failures (e.g., analyze errors, root cause, why is it failing)
 - code_fix: fixing or refactoring code (e.g., fix bug, refactor, generate patch)
+- system_status: checking system resources (e.g., CPU, memory, disk usage)
+- security_scan: security audit (e.g., scan vulnerabilities, check secrets)
+- doc_generate: generating documentation (e.g., write docstring, update README)
 - general: general conversation or unrelated
 
 Respond ONLY with a JSON object in this exact format:
@@ -70,6 +76,15 @@ User: 最近1小时500错误激增，分析原因
 User: 帮我重构这段冗余的数据库查询代码
 {"intent": "code_fix", "confidence": 0.9, "entities": {"task": "refactor database query"}}
 
+User: 查看服务器 CPU 和内存
+{"intent": "system_status", "confidence": 0.95, "entities": {}}
+
+User: 扫描仓库敏感信息
+{"intent": "security_scan", "confidence": 0.95, "entities": {"scan_type": "secret"}}
+
+User: 给这段代码生成 docstring
+{"intent": "doc_generate", "confidence": 0.95, "entities": {"doc_type": "docstring"}}
+
 User: hello
 {"intent": "general", "confidence": 1.0, "entities": {}}
 """
@@ -91,6 +106,27 @@ _RULE_PATTERNS: list[tuple[IntentType, dict[str, int]]] = [
     (
         IntentType.CODE_FIX,
         {"修复": 2, "重构": 3, "生成": 2, "fix": 2, "fixing": 2, "refactor": 2, "patch": 2, "rewrite": 3, "rewriting": 3, "改": 2, "优化": 2, "加": 1, "建议": 1, "修": 2},
+    ),
+    (
+        IntentType.SYSTEM_STATUS,
+        {
+            "cpu": 2, "内存": 2, "磁盘": 2, "状态": 1, "system": 1, "status": 2,
+            "memory": 2, "disk": 2, "load": 1, "使用率": 2, "资源": 1,
+        },
+    ),
+    (
+        IntentType.SECURITY_SCAN,
+        {
+            "安全": 2, "扫描": 2, "漏洞": 2, "secret": 2, "凭据": 2, "密码": 2,
+            "security": 2, "scan": 2, "vulnerability": 2, "leak": 2, "敏感": 2,
+        },
+    ),
+    (
+        IntentType.DOC_GENERATE,
+        {
+            "文档": 2, "docstring": 3, "注释": 2, "readme": 3, "说明": 1,
+            "documentation": 2, "document": 2, "生成文档": 3,
+        },
     ),
 ]
 
