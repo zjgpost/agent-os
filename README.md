@@ -62,28 +62,28 @@ flowchart TB
     end
 
     subgraph Core["Agent OS 核心"]
-        CLI["__main__.py CLI"]
-        Guardrails["Guardrails\n安全栅栏 / PII 脱敏"]
-        Intent["Intent Classifier\n规则 + LLM Few-shot"]
+        CLI["main.py CLI"]
+        Guardrails["Guardrails<br/>安全栅栏 / PII 脱敏"]
+        Intent["Intent Classifier<br/>规则 + LLM Few-shot"]
         Graph["LangGraph 状态机"]
         Classify["classify"]
         Select["select_tools"]
         ToolsNode["tools"]
         Respond["respond"]
-        Checkpoint[("SQLite\nCheckpoint")]
+        Checkpoint[("SQLite<br/>Checkpoint")]
     end
 
     subgraph Plugins["插件与工具生态"]
-        Coding["Coding 插件\n故障诊断 / 代码修复"]
-        Ops["Ops 插件\n系统状态"]
-        Security["Security 插件\n安全扫描"]
-        Docs["Docs 插件\n文档生成"]
-        Tools["内置工具\nlog_query / code_search / code_generate / system_status / security_scan / doc_generate"]
+        Coding["Coding 插件<br/>故障诊断 / 代码修复"]
+        Ops["Ops 插件<br/>系统状态"]
+        Security["Security 插件<br/>安全扫描"]
+        Docs["Docs 插件<br/>文档生成"]
+        Tools["内置工具<br/>log_query / code_search / code_generate"]
     end
 
     subgraph LLM["LLM 层"]
-        Client["LLMClient\nClaude / Demo fallback"]
-        Cost["Cost Estimator\nToken 成本估算"]
+        Client["LLMClient<br/>Claude / Demo fallback"]
+        Cost["Cost Estimator<br/>Token 成本估算"]
     end
 
     User --> CLI
