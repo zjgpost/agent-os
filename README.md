@@ -53,6 +53,55 @@ agent-os/
 └── pyproject.toml         # 依赖管理
 ```
 
+## 架构图
+
+```mermaid
+flowchart TB
+    subgraph Input["输入层"]
+        User(["用户 / CLI"])
+    end
+
+    subgraph Core["Agent OS 核心"]
+        CLI["__main__.py CLI"]
+        Guardrails["Guardrails\n安全栅栏 / PII 脱敏"]
+        Intent["Intent Classifier\n规则 + LLM Few-shot"]
+        Graph["LangGraph 状态机"]
+        Classify["classify"]
+        Select["select_tools"]
+        ToolsNode["tools"]
+        Respond["respond"]
+        Checkpoint[("SQLite\nCheckpoint")]
+    end
+
+    subgraph Plugins["插件与工具生态"]
+        Coding["Coding 插件\n故障诊断 / 代码修复"]
+        Ops["Ops 插件\n系统状态"]
+        Security["Security 插件\n安全扫描"]
+        Docs["Docs 插件\n文档生成"]
+        Tools["内置工具\nlog_query / code_search / code_generate / system_status / security_scan / doc_generate"]
+    end
+
+    subgraph LLM["LLM 层"]
+        Client["LLMClient\nClaude / Demo fallback"]
+        Cost["Cost Estimator\nToken 成本估算"]
+    end
+
+    User --> CLI
+    CLI --> Guardrails
+    Guardrails -->|安全| Intent
+    Intent -->|意图| Graph
+    Graph --> Classify --> Select --> ToolsNode --> Respond
+    Classify -.->|调用| Client
+    Select -.->|调用| Client
+    ToolsNode --> Tools
+    Tools --> Coding
+    Tools --> Ops
+    Tools --> Security
+    Tools --> Docs
+    Client --> Cost
+    Graph -.->|持久化| Checkpoint
+```
+
 ## 核心能力
 
 - **意图识别**：基于规则 + LLM few-shot，支持日志查询、代码搜索、故障诊断、代码修复、系统状态、安全扫描、文档生成、通用对话。
