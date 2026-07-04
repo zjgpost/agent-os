@@ -1,4 +1,6 @@
 .claude/
+.worktrees/
+worktrees/
 .env
 .venv/
 venv/
