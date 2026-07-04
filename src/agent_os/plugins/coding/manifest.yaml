@@ -1,0 +1,23 @@
+plugin:
+  name: coding
+  version: 1.0.0
+  description: 研发运维智能体插件，支持故障诊断与代码修复。
+
+skills:
+  - name: diagnose
+    description: 故障诊断
+    tools:
+      - log_query
+      - code_search
+    prompt: prompts/diagnose.txt
+
+  - name: code_fix
+    description: 代码修复
+    tools:
+      - code_search
+      - code_generate
+    prompt: prompts/code_fix.txt
+
+config:
+  vector_store: optional
+  default_model: claude-3-5-sonnet

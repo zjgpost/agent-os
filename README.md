@@ -1,0 +1,83 @@
+# Agent OS
+
+Agent OS — 研发运维智能体微内核编排平台。
+
+## 一句话介绍
+
+接收自然语言指令，自动完成从故障诊断到代码修复的研发运维任务。
+
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+python -m venv .venv
+# Windows 直接调用虚拟环境解释器，无需 source 激活
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+### 2. 配置环境变量
+
+```bash
+cp .env.example .env
+# 编辑 .env，填入 ANTHROPIC_API_KEY（可选，未填时进入 demo 模式）
+```
+
+### 3. 启动 CLI
+
+```bash
+.venv\Scripts\python.exe -m agent_os
+```
+
+### 4. 运行测试
+
+```bash
+.venv\Scripts\python.exe -m pytest
+```
+
+## 项目结构
+
+```
+agent-os/
+├── src/agent_os/          # 核心代码
+│   ├── __main__.py        # CLI 入口
+│   ├── config.py          # 全局配置
+│   ├── core/              # 日志与微内核工具
+│   ├── engine/            # LangGraph 状态机、意图识别、安全栅栏
+│   ├── llm/               # LLM 客户端与成本估算
+│   ├── models/            # 消息模型
+│   ├── tools/             # 工具生态（MCP 简化版）
+│   └── plugins/           # 插件管理
+├── tests/                 # 测试用例
+├── docs/                  # 规划文档
+└── pyproject.toml         # 依赖管理
+```
+
+## 核心能力
+
+- **意图识别**：基于规则 + LLM few-shot，支持日志查询、代码搜索、故障诊断、代码修复、通用对话。
+- **LangGraph 状态机**：节点化编排，支持 SQLite Checkpoint 持久化。
+- **安全栅栏**：高危命令拦截、PII 脱敏、工具入参校验。
+- **工具生态**：日志查询、代码搜索、代码生成，统一简化版 MCP 协议。
+- **插件系统**：manifest.yaml 冷加载，内置 Coding 插件（故障诊断 / 代码修复）。
+- **成本估算**：基于 token 用量估算 LLM 调用成本。
+
+## 当前状态
+
+- 测试总数：80
+- 状态：全部通过 ✅
+- 当前阶段：Phase 1-5 已完成，准备交付验收。
+
+## 开发
+
+```bash
+# 代码检查
+.venv\Scripts\python.exe -m ruff check src tests
+
+# 代码格式化
+.venv\Scripts\python.exe -m ruff format src tests
+```
+
+## 许可
+
+MIT
